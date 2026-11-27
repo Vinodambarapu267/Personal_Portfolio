@@ -1,0 +1,171 @@
+/* White Cinematic Portfolio - CSS Variables & Reset */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;600;700&display=swap');
+
+:root {
+  /* Three-color design system */
+  --color-background: #F7F8F6;
+  --color-text: #191D1A;
+  --color-accent: #91A68F;
+
+  /* Glass & border colors */
+  --color-glass: rgba(247, 248, 246, 0.72);
+  --color-glass-strong: rgba(247, 248, 246, 0.90);
+  --color-border: rgba(25, 29, 26, 0.09);
+  --color-shadow: rgba(25, 29, 26, 0.07);
+
+  /* Spacing tokens */
+  --content-width: 1200px;
+  --page-gutter: clamp(20px, 5vw, 72px);
+  --section-space: clamp(64px, 8vw, 108px);
+  --card-padding: clamp(20px, 3vw, 32px);
+  --radius-card: 16px;
+  --radius-panel: 24px;
+
+  /* Typography */
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-body: 'Inter', sans-serif;
+
+  /* Navbar height for scroll-padding */
+  --nav-height: 72px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  /* Offset anchors so section titles aren't hidden behind navbar */
+  scroll-padding-top: calc(var(--nav-height) + 24px);
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-background);
+  color: var(--color-text);
+  line-height: 1.65;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button {
+  font-family: inherit;
+}
+
+/* Section layout – full-width background, constrained content */
+section {
+  width: 100%;
+  padding: var(--section-space) var(--page-gutter);
+}
+
+.section-inner {
+  max-width: var(--content-width);
+  margin: 0 auto;
+}
+
+/* Glassmorphism utilities */
+.glass-panel {
+  background: var(--color-glass);
+  border: 1px solid var(--color-border);
+  backdrop-filter: blur(16px) saturate(110%);
+  -webkit-backdrop-filter: blur(16px) saturate(110%);
+  box-shadow: 0 12px 36px var(--color-shadow);
+  border-radius: var(--radius-card);
+}
+
+.glass-panel-strong {
+  background: var(--color-glass-strong);
+  border: 1px solid var(--color-border);
+  backdrop-filter: blur(20px) saturate(115%);
+  -webkit-backdrop-filter: blur(20px) saturate(115%);
+  box-shadow: 0 20px 56px var(--color-shadow);
+  border-radius: var(--radius-panel);
+}
+
+/* Section heading shared style */
+.section-heading {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4.5vw, 2.75rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--color-text);
+  line-height: 1.15;
+}
+
+/* Eyebrow label shared style */
+.eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+/* Skill / tech badge */
+.badge {
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--color-text);
+  background: rgba(145, 166, 143, 0.10);
+  padding: 5px 11px;
+  border-radius: 6px;
+  border: 1px solid rgba(145, 166, 143, 0.22);
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+/* Animation keyframes */
+@keyframes skeletonShimmer {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+@keyframes pulseDot {
+  0%, 100% { box-shadow: 0 0 0 4px rgba(145,166,143,0.2); }
+  50% { box-shadow: 0 0 0 9px rgba(145,166,143,0.05); }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Mobile nav visibility helpers */
+@media (max-width: 768px) {
+  .desktop-nav { display: none !important; }
+  .mobile-menu-btn { display: flex !important; }
+}
+
+/* Responsive typography helpers */
+@media (max-width: 480px) {
+  :root {
+    --section-space: 56px;
+  }
+}
